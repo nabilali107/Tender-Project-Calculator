@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nabilali107.github.io/Tender-Project-Calculator/sitemap.xml

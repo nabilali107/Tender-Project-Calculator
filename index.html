@@ -764,7 +764,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}.mbar label{display:flex;flex-direction:column;min-width:170px}.mwrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;margin-bottom:10px}#lmap{height:520px;border-radius:10px;border:1px solid var(--line);position:relative;z-index:0;isolation:isolate;background:color-mix(in srgb,var(--c) 12%,var(--card))}.mside{max-height:520px;overflow:auto;font-size:13px}.mside button{display:block;width:100%;text-align:left;font-weight:400;margin-top:6px;font-size:12.5px}@media(max-width:760px){.mwrap{grid-template-columns:1fr}#lmap{height:360px}.mside{max-height:300px}}.leaflet-tooltip{white-space:normal;width:240px;font-size:12px}.leaflet-container .leaflet-tooltip,.leaflet-container .leaflet-control-attribution{color:#14201a}#lang{display:flex;gap:6px;justify-content:flex-end;padding-top:14px}header.hero{padding-top:12px}</style></head><body><div class="wrap">
+.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}.mbar label{display:flex;flex-direction:column;min-width:170px}.mwrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;margin-bottom:10px}#lmap{height:520px;border-radius:10px;border:1px solid var(--line);position:relative;z-index:0;isolation:isolate;background:color-mix(in srgb,var(--c) 12%,var(--card))}.mside{max-height:520px;overflow:auto;font-size:13px}.mside button{display:block;width:100%;text-align:left;font-weight:400;margin-top:6px;font-size:12.5px}@media(max-width:760px){.mwrap{grid-template-columns:1fr}#lmap{height:360px}.mside{max-height:300px}}.leaflet-tooltip{white-space:normal;width:240px;font-size:12px}.leaflet-container .leaflet-tooltip,.leaflet-container .leaflet-control-attribution{color:#14201a}#lang{display:flex;gap:6px;justify-content:flex-end;padding-top:14px}header.hero{padding-top:12px}
+body{overflow-x:clip}
+.hero-band{position:relative;z-index:1;padding-bottom:24px}
+.hero-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;z-index:-1;pointer-events:none}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;top:0;left:-8%;width:116%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;transform:translate3d(-4%,0,0) scale(1.04);transition:opacity 2.2s ease-in-out;will-change:transform,opacity}
+.hero-slide.active{opacity:1;z-index:1;animation:heroPanLR 9.2s linear forwards}
+.hero-slide.leaving{opacity:0;z-index:0;animation:heroPanLR 9.2s linear forwards}
+@keyframes heroPanLR{0%{transform:translate3d(-4%,0,0) scale(1.04)}100%{transform:translate3d(4%,0,0) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.hero-slide{left:0;width:100%;transform:none;animation:none!important}}
+.hero-fade{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 52%,transparent) 0%,color-mix(in srgb,var(--bg) 58%,transparent) 42%,color-mix(in srgb,var(--bg) 82%,transparent) 78%,var(--bg) 100%)}
+.hero-band .lede,.hero-band header.hero .note{color:color-mix(in srgb,var(--ink) 78%,var(--mut))}
+.hero-band .stat,.hero-band #about .card{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}</style></head><body><div class="wrap">
+<div class="hero-band">
+<div class="hero-bg" id="heroBg" aria-hidden="true"><div class="hero-slides" id="heroSlides"></div><div class="hero-fade"></div></div>
 <div id="lang" role="group" aria-label="Language / Bahasa"><button data-l="en">English</button><button data-l="ms">Bahasa Melayu</button></div>
 <header class="hero"><div class="eyebrow">Project · Tender statistics · Malaysia</div>
 <h1>Government Tenders in Malaysia: Who Buys What, Where and for How Much</h1>
@@ -777,6 +791,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <h3>Objectives</h3><ol><li>Describe tender prices by category, ministry, region and award year.</li><li>Build and test a machine learning regression model of tender price, and compare it with linear regression.</li><li>Provide a calculator that estimates a likely price and shows how reliable it is.</li></ol></div>
 <div class="card"><h3>SDG 9: Industry, Innovation and Infrastructure</h3><p>Government tenders pay for public works, equipment and services. Understanding what is linked to their price supports early budgeting for infrastructure, comparison across agencies, and open, data-based procurement planning.</p>
 <h3>Data</h3><p>1,747 awarded tenders from MyProcurement tender exports (state files and combined archive). This is secondary, public administrative data.</p></div></div></section>
+</div>
 
 <div class="bar"><div class="filters">
 <label class="search-wrap">Search tenders &amp; sections<input id="fq" type="search" placeholder="Search title, district, state, ministry..." autocomplete="off" aria-label="Search tenders and sections"></label>
@@ -1154,6 +1169,27 @@ const lv=$('#lev');$('#fl').onclick=()=>{const f=lv.classList.toggle('float');$(
 let dg=null;$('#hd').onpointerdown=e=>{if(!lv.classList.contains('float')||e.target.id=='fl')return;const b=lv.getBoundingClientRect();dg=[e.clientX-b.left,e.clientY-b.top];$('#hd').setPointerCapture(e.pointerId)};
 $('#hd').onpointermove=e=>{if(dg){lv.style.left=Math.max(0,e.clientX-dg[0])+'px';lv.style.top=Math.max(0,e.clientY-dg[1])+'px';lv.style.right='auto'}};$('#hd').onpointerup=()=>dg=null;
 draw();calc();
+(()=>{const host=$('#heroSlides');if(!host)return;
+const SLIDES=[
+  'states/110230650_640695656554708_1842662992629971651_n.jpg',
+  'states/2048.jpg',
+  'states/gettyimages-1134003313-640x640.jpg',
+  'states/image-7.png',
+  'states/istockphoto-2193090809-612x612.jpg',
+  'states/istockphoto-475239796-170667a.jpg',
+  'states/kelantan.jpg',
+  'states/malaysia-malacca-melaka-travel-photo-20190317080255906-main-image.jpg',
+  'states/malaysia-pahang-cameron-highlands-cescassawin.jpg',
+  'states/Masjid-Ubudiah.jpg',
+  'states/R.jpeg',
+  'states/shutterstock-27446839.jpg',
+  'states/wp11062697.jpg'
+];
+const imgs=SLIDES.map((src,i)=>{const el=document.createElement('img');el.className='hero-slide'+(i===0?' active':'');el.alt='';el.decoding='async';if(i<2)el.src=src;else el.dataset.src=src;el.onerror=()=>{el.style.display='none'};host.appendChild(el);return el});
+let cur=0;
+const preload=i=>{const el=imgs[i];if(el&&!el.src&&el.dataset.src)el.src=el.dataset.src};
+setInterval(()=>{if(imgs.length<2)return;const prev=imgs[cur];cur=(cur+1)%imgs.length;const next=imgs[cur];preload(cur);preload((cur+1)%imgs.length);prev.classList.remove('active');prev.classList.add('leaving');next.classList.remove('leaving');void next.offsetWidth;next.classList.add('active');setTimeout(()=>prev.classList.remove('leaving'),2300)},7000);
+})();
 </script><script>
 // language switch: English <-> Bahasa Melayu. Translates what is on screen, including text drawn later.
 (()=>{

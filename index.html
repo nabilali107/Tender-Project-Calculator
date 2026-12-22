@@ -57,25 +57,47 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f3f6f4;--card:#fff;--ink:#14201a;--mut:#5b6b62;--line:#d5ddd8;--acc:#0b8a2b;--accb:#63ff43;--on:#04210c;--w:#e8590c;--s:#b58900;--n:#0b8a2b;--c:#1971c2}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b120e;--card:#131d17;--ink:#e8f1ea;--mut:#93a69a;--line:#25362c;--acc:#63ff43;--w:#ff8a3d;--s:#fff426;--n:#63ff43;--c:#4cc9f0}}
-:root[data-theme="dark"]{--bg:#0b120e;--card:#131d17;--ink:#e8f1ea;--mut:#93a69a;--line:#25362c;--acc:#63ff43;--w:#ff8a3d;--s:#fff426;--n:#63ff43;--c:#4cc9f0}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+--bg:#f6f9fa;--card:#fff;--ink:#10242c;--mut:#526872;--line:#d6e2e6;--acc:#02536A;--accb:#0d5d60;--navy:#013e6d;--on:#fff;--w:#d9480f;--s:#c2820a;--n:#0d5d60;--c:#1971c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071318;--card:#0c1d24;--ink:#e8f3f6;--mut:#94b2bc;--line:#1b3842;--acc:#2bb3c0;--accb:#136f88;--navy:#0e4f82;--on:#fff;--w:#ff8a3d;--s:#ffd43b;--n:#2bb3c0;--c:#4cc9f0}}
+:root[data-theme="dark"]{--bg:#071318;--card:#0c1d24;--ink:#e8f3f6;--mut:#94b2bc;--line:#1b3842;--acc:#2bb3c0;--accb:#136f88;--navy:#0e4f82;--on:#fff;--w:#ff8a3d;--s:#ffd43b;--n:#2bb3c0;--c:#4cc9f0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 "Poppins","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;overflow-x:clip}
+.dosm-ribbon{background:#0d5d60;color:#fff;font-size:12.5px;font-weight:500;padding:7px 18px;text-align:center;letter-spacing:.01em}
+.dosm-navwrap{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(2,83,106,.05)}
+.dosm-navin{max-width:1180px;margin:0 auto;padding:12px 18px 8px}
+.dosm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.dosm-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.dosm-brand-txt{font-family:"Montserrat","Poppins",sans-serif;line-height:1.25}
+.dosm-brand-txt small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.dosm-brand-txt strong{display:block;font-size:13.5px;font-weight:700;color:var(--acc);letter-spacing:.02em;text-transform:uppercase}
+.dosm-brand-txt span{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.dosm-util{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.dosm-menu{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+.dosm-menu a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;padding:3px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.dosm-menu a:hover{color:var(--acc);border-bottom-color:var(--acc)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px 40px}
-header.hero{padding:34px 0 10px}.eyebrow{color:var(--acc);font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
-h1{font-size:clamp(26px,4.4vw,42px);line-height:1.12;margin:6px 0 10px}h2{font-size:22px;margin:0 0 4px}h3{font-size:15px;margin:0 0 8px}
+header.hero{padding:28px 0 10px}.eyebrow{color:var(--acc);font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+h1{font-family:"Montserrat","Poppins",sans-serif;font-size:clamp(25px,4vw,38px);line-height:1.15;margin:6px 0 10px;font-weight:700}
+h2{font-family:"Montserrat","Poppins",sans-serif;font-size:21px;font-weight:700;margin:0 0 10px;padding-bottom:6px;position:relative;display:inline-block}
+h2::after{content:"";display:block;width:44px;height:3px;background:var(--acc);border-radius:2px;margin-top:5px}
+h3{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--acc)}
 .lede{color:var(--mut);max-width:820px;margin:0 0 6px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accb);border-radius:12px;padding:14px 16px}
-.stat b{display:block;font-size:26px;color:var(--acc)}.stat span{color:var(--mut);font-size:13px}
+.stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:14px 16px;box-shadow:0 4px 16px rgba(2,83,106,.07)}
+.stat b{display:block;font-size:25px;color:var(--acc);font-family:"Montserrat","Poppins",sans-serif}.stat span{color:var(--mut);font-size:12.5px}
 section{margin-top:34px}.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.filters label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px;min-width:150px}
-select,button,input[type="search"]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
-.filters label.search-wrap{flex:1 1 260px;min-width:220px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 12px rgba(2,83,106,.05)}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 6px 22px rgba(2,83,106,.08)}.filters label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px;min-width:145px}
+select,button,input[type="search"]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+input[type="search"]{border-radius:999px;padding:7px 14px}
+.filters label.search-wrap{flex:1 1 250px;min-width:220px}
+#rst{background:var(--navy);color:#fff;border-color:var(--navy);border-radius:999px;padding:8px 18px}
+#rst:hover{opacity:.92}
 .sres{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:340px;overflow:auto;box-shadow:0 8px 24px #0002}
 .sres-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:var(--mut)}
 .sres-sec{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -101,7 +123,8 @@ button{cursor:pointer;font-weight:600}button.on{background:var(--accb);color:var
 .pill{display:inline-block;background:var(--accb);color:var(--on);border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px}.seg{display:flex;flex-wrap:wrap;gap:6px}.lev{display:flex;flex-direction:column;gap:12px}.lev input[type=range]{width:100%;accent-color:var(--acc)}
 .float{position:fixed;right:16px;top:90px;width:350px;max-height:80vh;overflow:auto;resize:both;z-index:20;box-shadow:0 10px 40px #0007;min-width:260px}.hd{cursor:move;display:flex;justify-content:space-between;align-items:center;background:var(--accb);color:var(--on);margin:-16px -16px 12px;padding:8px 14px;border-radius:11px 11px 0 0;font-weight:700;touch-action:none}
 .warn{color:#e03131;font-weight:600;font-size:13px}.eq{font-family:Consolas,monospace;font-size:12px;background:color-mix(in srgb,var(--line) 40%,transparent);padding:8px;border-radius:8px;overflow-x:auto}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer{margin-top:46px;padding:24px 18px;background:#02536A;color:#e6f4f6;font-size:13px;text-align:center}
+footer .f-in{max-width:1180px;margin:0 auto}
 .calc .card{min-width:0}.calc input[type=range]:disabled{opacity:.4}.eq{white-space:pre-wrap}#tree text,#conv text,#scat text{fill:var(--ink);font-size:11px}#tree{max-width:none}#conv,#scat{width:100%}.grid>.card{min-width:0}@media(max-width:400px){.grid{grid-template-columns:1fr}}
 .pl{width:100%}.pl text{fill:var(--ink);font-size:11px}li{margin:3px 0}summary{cursor:pointer}#tcr{white-space:normal}#about~* .none,details table th,details table td{text-align:left;white-space:normal}/* required styles */
 
@@ -764,8 +787,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}.mbar label{display:flex;flex-direction:column;min-width:170px}.mwrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;margin-bottom:10px}#lmap{height:520px;border-radius:10px;border:1px solid var(--line);position:relative;z-index:0;isolation:isolate;background:color-mix(in srgb,var(--c) 12%,var(--card))}.mside{max-height:520px;overflow:auto;font-size:13px}.mside button{display:block;width:100%;text-align:left;font-weight:400;margin-top:6px;font-size:12.5px}@media(max-width:760px){.mwrap{grid-template-columns:1fr}#lmap{height:360px}.mside{max-height:300px}}.leaflet-tooltip{white-space:normal;width:240px;font-size:12px}.leaflet-container .leaflet-tooltip,.leaflet-container .leaflet-control-attribution{color:#14201a}#lang{display:flex;gap:6px;justify-content:flex-end;padding-top:14px}header.hero{padding-top:12px}
-body{overflow-x:clip}
+.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}.mbar label{display:flex;flex-direction:column;min-width:170px}.mwrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;margin-bottom:10px}#lmap{height:520px;border-radius:10px;border:1px solid var(--line);position:relative;z-index:0;isolation:isolate;background:color-mix(in srgb,var(--c) 12%,var(--card))}.mside{max-height:520px;overflow:auto;font-size:13px}.mside button{display:block;width:100%;text-align:left;font-weight:400;margin-top:6px;font-size:12.5px}@media(max-width:760px){.mwrap{grid-template-columns:1fr}#lmap{height:360px}.mside{max-height:300px}}.leaflet-tooltip{white-space:normal;width:240px;font-size:12px}.leaflet-container .leaflet-tooltip,.leaflet-container .leaflet-control-attribution{color:#14201a}#lang{display:flex;gap:6px;align-items:center}#lang button{padding:4px 10px;font-size:12px;border-radius:999px}header.hero{padding-top:24px}
 .hero-band{position:relative;z-index:1;padding-bottom:24px}
 .hero-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;z-index:-1;pointer-events:none}
 .hero-slides{position:absolute;inset:0}
@@ -774,12 +796,17 @@ body{overflow-x:clip}
 .hero-slide.leaving{opacity:0;z-index:0;animation:heroPanLR 9.2s linear forwards}
 @keyframes heroPanLR{0%{transform:translate3d(-4%,0,0) scale(1.04)}100%{transform:translate3d(4%,0,0) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.hero-slide{left:0;width:100%;transform:none;animation:none!important}}
-.hero-fade{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 52%,transparent) 0%,color-mix(in srgb,var(--bg) 58%,transparent) 42%,color-mix(in srgb,var(--bg) 82%,transparent) 78%,var(--bg) 100%)}
-.hero-band .lede,.hero-band header.hero .note{color:color-mix(in srgb,var(--ink) 78%,var(--mut))}
-.hero-band .stat,.hero-band #about .card{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}</style></head><body><div class="wrap">
+.hero-fade{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 56%,transparent) 0%,color-mix(in srgb,var(--bg) 64%,transparent) 42%,color-mix(in srgb,var(--bg) 86%,transparent) 78%,var(--bg) 100%)}
+.hero-band .lede,.hero-band header.hero .note{color:color-mix(in srgb,var(--ink) 80%,var(--mut))}
+.hero-band .stat,.hero-band #about .card{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}</style></head><body id="top">
+<div class="dosm-ribbon">Government Tender Statistics: Malaysia 2026 · Public Procurement Analytics Portal (MyProcurement 2024–2026)</div>
+<header class="dosm-navwrap"><div class="dosm-navin"><div class="dosm-top">
+<a class="dosm-brand" href="#top"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#02536A"/><path d="M9 28h5V18H9v10zm9 0h5V11h-5v17zm9 0h5v-7h-5v7z" fill="#fff"/><circle cx="29.5" cy="14" r="3" fill="#ffd43b"/></svg><div class="dosm-brand-txt"><small>Public Procurement Analytics</small><strong>Government Tender Statistics: Malaysia 2026</strong><span>Interactive Data Portal</span></div></a>
+<div class="dosm-util"><span>Language Options :</span><div id="lang" role="group" aria-label="Language / Bahasa"><button data-l="en">English</button><button data-l="ms">Bahasa Melayu</button></div></div></div>
+<nav class="dosm-menu" aria-label="Primary sections"><a href="#top">Home</a><a href="#about">About Us</a><a href="#mapsec">Map</a><a href="#directory">Directory</a><a href="#explore">Explore Data</a><a href="#stats">Statistics</a><a href="#calculator">Calculator</a><a href="#rcode">R Code</a></nav></div></header>
+<div class="wrap">
 <div class="hero-band">
 <div class="hero-bg" id="heroBg" aria-hidden="true"><div class="hero-slides" id="heroSlides"></div><div class="hero-fade"></div></div>
-<div id="lang" role="group" aria-label="Language / Bahasa"><button data-l="en">English</button><button data-l="ms">Bahasa Melayu</button></div>
 <header class="hero"><div class="eyebrow">Project · Tender statistics · Malaysia</div>
 <h1>Government Tenders in Malaysia: Who Buys What, Where and for How Much</h1>
 <p class="lede">A look into <b id="h-n"></b> awarded tenders across Malaysia. Explore project value by procurement category, ministry, region and award year, then use a machine learning regression calculator to estimate the likely price of a project.</p>
@@ -808,7 +835,7 @@ body{overflow-x:clip}
 <div class="card"><div class="dir-bar"><span class="note" id="dcount"></span><label>Sort by<select id="dsort"><option value="vh">Value: high to low</option><option value="vl">Value: low to high</option><option value="loc">District / State</option><option value="yr">Award year</option></select></label></div>
 <div class="scroll" style="max-height:420px;overflow:auto"><table id="dtbl"><thead><tr><th>District &amp; state</th><th>Tender title</th><th>Ministry</th><th>Category</th><th>Year</th><th class="num">Value</th><th>Map</th></tr></thead><tbody id="dbody"></tbody></table></div></div></section>
 
-<section><h2>Explore the data</h2><p class="sub">Every chart below responds to the filters above.</p>
+<section id="explore"><h2>Explore the data</h2><p class="sub">Every chart below responds to the filters above.</p>
 <div class="grid">
 <div class="card"><h3>Project type (share of value)</h3><div class="pie" id="pie"></div><div class="leg" id="pieleg"></div></div>
 <div class="card"><h3>Share of project value by ministry</h3><div id="minbars"></div></div>
@@ -817,7 +844,7 @@ body{overflow-x:clip}
 <div class="card"><h3>Projects by award year</h3><div id="yrbars"></div></div>
 <div class="card"><h3>Typical price by category (median, RM million)</h3><div id="catbars"></div></div></div></section>
 
-<section><h2>Descriptive statistics</h2><p class="sub">These follow the filters above.</p><div class="card scroll"><table id="dst"></table></div>
+<section id="stats"><h2>Descriptive statistics</h2><p class="sub">These follow the filters above.</p><div class="card scroll"><table id="dst"></table></div>
 <div class="grid" style="margin-top:14px"><div class="card"><h3>Price distribution (RM)</h3><svg class="pl" id="h1" viewBox="0 0 520 230" role="img" aria-label="Histogram of price"></svg><p class="note">Strongly skewed: most tenders are small and a few are very large.</p></div>
 <div class="card"><h3>Distribution of log price</h3><svg class="pl" id="h2" viewBox="0 0 520 230" role="img" aria-label="Histogram of natural log of price"></svg><p class="note">Close to symmetric, which is why the model predicts log price.</p></div></div>
 <div class="card" style="margin-top:14px"><h3>Correlation with log price</h3><div id="corr"></div><p class="note">Ranges from −1 to +1. Green is positive, orange negative. Yes/no factors are coded 1 or 0. Correlation is not causation.</p></div></section>
@@ -984,7 +1011,7 @@ page &lt;- sub("__RCODE__", src, page, fixed = TRUE)
 writeLines(enc2utf8(page), "dashboard.html", useBytes = TRUE)
 message("Wrote dashboard.html")
 </code></pre></details></section>
-<footer>Results are associations, not proof of causation. The model explains only a modest share of price differences, so treat estimates as rough guides. Data: MyProcurement exports, compiled for the Project Tender dashboard.</footer></div>
+</div><footer><div class="f-in">Results are associations, not proof of causation. The model explains only a modest share of price differences, so treat estimates as rough guides. Data: MyProcurement exports, compiled for the Project Tender dashboard.</div></footer>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1501,6 +1528,17 @@ Value|Nilai
 Map|Peta
 Locate|Papar
 No sample tenders match your search and filters.|Tiada sampel tender sepadan dengan carian dan penapis anda.
+Government Tender Statistics: Malaysia # · Public Procurement Analytics Portal (MyProcurement #–#)|Statistik Tender Kerajaan: Malaysia # · Portal Analitik Perolehan Awam (MyProcurement #–#)
+Public Procurement Analytics|Analitik Perolehan Awam
+Interactive Data Portal|Portal Data Interaktif
+Language Options :|Pilihan Bahasa :
+Home|Utama
+About Us|Mengenai Kami
+Directory|Direktori
+Explore Data|Terokai Data
+Statistics|Statistik
+Calculator|Kalkulator
+R Code|Kod R
 Government Tender Statistics: Malaysia #|Statistik Tender Kerajaan: Malaysia #`;
 const num=/RM [\d]+(?:[,.]\d+)*[KMB]?|\d+(?:[,.]\d+)*/g,key=s=>s.replace(num,m=>m[0]=='R'?'RM#':'#'),DICT=new Map(P.split('\n').map(l=>l.split('|')));
 // the long method paragraph is matched by its first words
